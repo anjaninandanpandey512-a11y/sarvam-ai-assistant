@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark mode - Indian night sky palette */
+    --background: 0.11 0.018 265;
+    --foreground: 0.95 0.01 80;
+
+    --card: 0.15 0.022 265;
+    --card-foreground: 0.95 0.01 80;
+
+    --popover: 0.14 0.022 265;
+    --popover-foreground: 0.95 0.01 80;
+
+    /* Saffron/amber primary */
+    --primary: 0.74 0.18 58;
+    --primary-foreground: 0.1 0.015 265;
+
+    --secondary: 0.22 0.03 265;
+    --secondary-foreground: 0.85 0.02 80;
+
+    --muted: 0.18 0.025 265;
+    --muted-foreground: 0.6 0.03 265;
+
+    /* Deep marigold accent */
+    --accent: 0.68 0.2 48;
+    --accent-foreground: 0.1 0.015 265;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.01 80;
+
+    --border: 0.22 0.025 265;
+    --input: 0.2 0.025 265;
+    --ring: 0.74 0.18 58;
+
+    --radius: 0.75rem;
+
+    --chart-1: 0.74 0.18 58;
+    --chart-2: 0.65 0.15 155;
+    --chart-3: 0.6 0.2 280;
+    --chart-4: 0.7 0.17 25;
+    --chart-5: 0.75 0.16 200;
+
+    --sidebar: 0.13 0.02 265;
+    --sidebar-foreground: 0.95 0.01 80;
+    --sidebar-primary: 0.74 0.18 58;
+    --sidebar-primary-foreground: 0.1 0.015 265;
+    --sidebar-accent: 0.18 0.025 265;
+    --sidebar-accent-foreground: 0.85 0.02 80;
+    --sidebar-border: 0.22 0.025 265;
+    --sidebar-ring: 0.74 0.18 58;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+/* Gradient mesh background */
+.mesh-bg {
+  background: radial-gradient(
+      ellipse 80% 50% at 20% 10%,
+      oklch(0.22 0.06 58 / 0.25) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 60% at 80% 90%,
+      oklch(0.22 0.05 280 / 0.2) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 50% 50%,
+      oklch(0.14 0.025 265) 0%,
+      oklch(0.1 0.018 265) 100%
+    );
+}
+
+/* Saffron glow effects */
+.saffron-glow {
+  box-shadow: 0 0 40px oklch(0.74 0.18 58 / 0.15), 0 0 80px
+    oklch(0.74 0.18 58 / 0.05);
+}
+
+/* Message bubble animations */
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.message-in {
+  animation: messageIn 0.25s ease-out forwards;
+}
+
+/* Typing dots */
+@keyframes typingDot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.typing-dot:nth-child(1) {
+  animation: typingDot 1.2s ease infinite 0s;
+}
+.typing-dot:nth-child(2) {
+  animation: typingDot 1.2s ease infinite 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation: typingDot 1.2s ease infinite 0.4s;
+}
+
+/* Decorative mandala pattern */
+.mandala-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d97706' fill-opacity='0.04'%3E%3Cpath d='M30 0 L33 10 L30 20 L27 10 Z M0 30 L10 27 L20 30 L10 33 Z M60 30 L50 33 L40 30 L50 27 Z M30 60 L27 50 L30 40 L33 50 Z M30 15 A15 15 0 0 1 45 30 A15 15 0 0 1 30 45 A15 15 0 0 1 15 30 A15 15 0 0 1 30 15 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.04 265);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.74 0.18 58 / 0.5);
+}
